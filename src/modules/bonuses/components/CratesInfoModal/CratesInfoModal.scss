@@ -1,0 +1,20 @@
+.crates-info-modal {
+  &--inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    padding: toRem(24) toRem(16);
+    background-color: rgba(25, 28, 41, 1);
+  }
+
+  &--body {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(6);
+  }
+
+  &--tabs {
+    margin-bottom: toRem(32);
+  }
+}

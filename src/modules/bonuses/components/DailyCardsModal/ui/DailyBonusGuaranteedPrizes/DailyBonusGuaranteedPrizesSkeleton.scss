@@ -1,0 +1,15 @@
+.daily-bonus-guaranteed-prizes-skeleton {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: toRem(6);
+
+  &--item {
+    flex: 0 0 toRem(110);
+    height: toRem(158);
+    border-radius: toRem(2);
+
+    &:first-child {
+      margin-left: var(--modal-padding);
+    }
+  }
+}

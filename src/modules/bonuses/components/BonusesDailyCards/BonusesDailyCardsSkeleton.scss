@@ -1,0 +1,24 @@
+.bonuses-daily-cards-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(8);
+
+  &--cards {
+    height: toRem(326);
+    border-radius: toRem(2);
+  }
+
+  &--live-win {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: toRem(6);
+    max-width: 100%;
+    overflow: hidden;
+
+    &-item {
+      flex: 0 0 toRem(156);
+      height: toRem(48);
+      border-radius: toRem(2);
+    }
+  }
+}

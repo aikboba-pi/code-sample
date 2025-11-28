@@ -1,0 +1,23 @@
+.daily-cards-case-items-skeleton {
+  &--item {
+    grid-column: span 2;
+    height: toRem(136);
+    border-radius: toRem(6);
+
+    &:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    @include media-breakpoint-up('tablet') {
+      height: toRem(192);
+    }
+
+    @include media-breakpoint-up('desktop') {
+      grid-column: auto;
+
+      &:nth-child(4) {
+        grid-column: auto;
+      }
+    }
+  }
+}

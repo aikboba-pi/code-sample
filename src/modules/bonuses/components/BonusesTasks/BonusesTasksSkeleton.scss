@@ -1,0 +1,38 @@
+.bonuses-tasks-skeleton {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: toRem(6);
+  overflow: hidden;
+
+  @include media-breakpoint-up('tablet') {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include media-breakpoint-up('desktop-lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &--item {
+    flex: 0 0 toRem(280);
+    height: toRem(366);
+    border-radius: toRem(2);
+
+    @include media-breakpoint-up('tablet') {
+      height: toRem(380);
+
+      &:nth-of-type(n + 4) {
+        display: none;
+      }
+    }
+
+    @include media-breakpoint-up('desktop-lg') {
+      &:nth-of-type(n + 4) {
+        display: flex;
+      }
+      &:nth-of-type(n + 5) {
+        display: none;
+      }
+    }
+  }
+}

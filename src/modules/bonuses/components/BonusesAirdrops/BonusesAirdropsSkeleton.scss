@@ -1,0 +1,59 @@
+.bonuses-airdrops-skeleton {
+  display: grid;
+  gap: toRem(6);
+  width: 100%;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  @include media-breakpoint-up('tablet') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include media-breakpoint-up('desktop') {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  @include media-breakpoint-up('desktop-lg') {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  &--item {
+    height: toRem(229);
+
+    &:nth-of-type(n + 7) {
+      display: none;
+    }
+
+    @include media-breakpoint-up('tablet') {
+      &:nth-of-type(n + 7) {
+        display: flex;
+      }
+
+      &:nth-of-type(n + 13) {
+        display: none;
+      }
+    }
+
+    @include media-breakpoint-up('desktop') {
+      &:nth-of-type(n + 13) {
+        display: flex;
+      }
+
+      &:nth-of-type(n + 16) {
+        display: none;
+      }
+    }
+
+    @include media-breakpoint-up('desktop') {
+      &:nth-of-type(n + 16) {
+        display: none;
+      }
+    }
+
+    @include media-breakpoint-up('desktop-lg') {
+      &:nth-of-type(n + 16) {
+        display: flex;
+      }
+    }
+  }
+}

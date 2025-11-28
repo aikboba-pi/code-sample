@@ -1,0 +1,83 @@
+.crate-modal {
+  &--inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(24);
+    padding: toRem(24) toRem(16);
+    background-color: rgba(25, 28, 41, 1);
+  }
+
+  &--body {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(6);
+  }
+
+  &--roll {
+    &-wrapper {
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(31, 37, 51, 1);
+    }
+
+    &-game {
+      padding: toRem(4);
+    }
+
+    &-controls {
+      padding: toRem(24);
+    }
+  }
+
+  /* Red triangle decorations */
+  .crate-roll-container {
+    background: rgba(19, 19, 27, 0.6);
+  }
+  .crate-roll-container::before,
+  .crate-roll-container::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 1;
+  }
+
+  /* When count === 1: triangles on left and right */
+  .crate-roll-container::before {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #fe543a;
+  }
+
+  .crate-roll-container::after {
+    right: 50%;
+    transform: translateX(50%);
+    top: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #fe543a;
+  }
+
+  /* When count > 1: triangles on top and bottom */
+  .crate-roll-container[data-count='multiple']::before {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    border-bottom: 6px solid transparent;
+    border-top: 6px solid transparent;
+    border-left: 6px solid #fe543a;
+  }
+
+  .crate-roll-container[data-count='multiple']::after {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid #fe543a;
+  }
+}

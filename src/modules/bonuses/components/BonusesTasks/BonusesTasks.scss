@@ -1,0 +1,21 @@
+.bonuses-tasks {
+  --steps-label: #{toRem(24)};
+
+  &--list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: toRem(6);
+    padding-top: var(--steps-label);
+
+    &-item {
+      flex: 0 0 toRem(280);
+      height: toRem(366);
+
+      @include media-breakpoint-up('tablet') {
+        height: toRem(380);
+        flex: 1;
+        max-width: toRem(300);
+      }
+    }
+  }
+}

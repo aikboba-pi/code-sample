@@ -1,0 +1,93 @@
+.bonuses-airdrops {
+  &--list {
+    display: grid;
+    gap: toRem(6);
+    width: 100%;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    @include media-breakpoint-up('tablet') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include media-breakpoint-up('desktop') {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @include media-breakpoint-up('desktop-lg') {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      min-width: 0; // Allow shrinking below content size
+      height: toRem(229);
+      padding: toRem(10) toRem(20) toRem(20);
+      border-radius: toRem(2);
+      background-color: var(--cl-card-bg);
+
+      &-image {
+        width: toRem(132);
+        height: toRem(132);
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      &-button {
+        position: relative;
+        width: 100%;
+
+        &-counter {
+          position: absolute;
+          top: toRem(-23);
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: nowrap;
+          width: toRem(124);
+          height: toRem(23);
+          border-radius: toRem(2);
+          background-color: rgba(83, 91, 114, 0.3);
+
+          &-icon {
+            width: toRem(11);
+            height: toRem(14);
+            color: rgba(254, 183, 95, 1);
+          }
+
+          &-text {
+            font-weight: 700;
+            font-size: toRem(12);
+            line-height: 130%;
+            letter-spacing: 0.06rem;
+            text-transform: uppercase;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  &--fallback {
+    height: toRem(229);
+    border: dashed toRem(1) rgba(83, 91, 114, 0.5);
+    border-radius: toRem(2);
+    gap: toRem(16);
+
+    font-weight: 700;
+    font-size: toRem(14);
+    line-height: 100%;
+    text-transform: uppercase;
+    color: rgba(83, 91, 114, 1);
+
+    &-icon {
+      width: toRem(56);
+      height: toRem(56);
+    }
+  }
+}

@@ -1,0 +1,62 @@
+.daily-bonus-guaranteed-prizes {
+  display: flex;
+  flex-direction: column;
+  gap: toRem(16);
+
+  &--buttons {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: toRem(10);
+  }
+
+  &--button {
+    flex: 0 0 toRem(32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: toRem(32);
+    height: toRem(32);
+    border-radius: toRem(2);
+    background: rgba(83, 91, 114, 0.3);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+
+      &:hover {
+        filter: brightness(1);
+      }
+    }
+
+    &-prev {
+      .daily-bonus-guaranteed-prizes--button-icon {
+        transform: rotate(-180deg);
+      }
+    }
+
+    &-icon {
+      color: rgba(255, 255, 255, 1);
+    }
+  }
+
+  &--cards {
+    &-list {
+      .swiper-slide {
+        width: fit-content;
+
+        &:first-child {
+          margin-left: var(--modal-padding);
+        }
+        &:last-child {
+          margin-right: var(--modal-padding);
+        }
+      }
+    }
+  }
+}
